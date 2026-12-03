@@ -15,7 +15,7 @@ import { ENTRIES, type DirEntry } from "./commands";
 import { Ouroboros } from "./Ouroboros";
 
 /** Screenshots with a white background are inverted so they glow like the rest of the screen. */
-const LIGHT_IMAGES = new Set(["/images/avatar.jpg", "/images/churn-pca-scatter.webp", "/images/nestsecure-architecture.webp"]);
+const LIGHT_IMAGES = new Set(["/images/avatar.jpg"]);
 
 function phosphorClass(src: string) {
   return `phosphor-img${LIGHT_IMAGES.has(src) ? " phosphor-img--invert" : ""}`;
@@ -75,12 +75,9 @@ const SWATCHES = ["#021a05", "#04330b", "#065c10", "#029705", "#00c400", "#00fe0
 
 export function Neofetch() {
   const rows: [string, ReactNode][] = [
-    ["name", profile.name],
-    ["role", profile.headline],
-    ["study", "B.Eng. Information Engineering, UPTP"],
+    ["role", "Cybersecurity & software engineering"],
+    ["study", "Information Engineering, UPTP"],
     ["location", profile.location],
-    ["focus", "vulnerability scanning, malware analysis, data science, LLM tooling"],
-    ["projects", `${projects.length} repositories`],
     ["mail", <a key="mail" href={`mailto:${profile.email}`}>{profile.email}</a>],
   ];
 
@@ -93,9 +90,6 @@ export function Neofetch() {
         </pre>
         <p className="nf-userhost">
           visitor<span className="dim">@</span>ramjavi
-        </p>
-        <p className="nf-sep" aria-hidden="true">
-          ---------------
         </p>
         <dl className="nf-info">
           {rows.map(([k, v]) => (
@@ -228,18 +222,22 @@ export function ProjectsView() {
           <article className="project" id={p.slug}>
             <h3 className="project-name">{p.name}</h3>
             <p className="dim">{p.tagline}</p>
-            {p.image && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={p.image.src}
-                alt={p.image.alt}
-                width={p.image.width}
-                height={p.image.height}
-                loading="lazy"
-                decoding="async"
-                className={`${phosphorClass(p.image.src)} project-img project-img--${p.image.fit ?? "cover"}`}
-              />
-            )}
+            <div className="project-shots">
+              {p.images.map((img) => (
+                <a key={img.src} href={img.src} target="_blank" rel="noopener noreferrer" className="project-shot">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    width={img.width}
+                    height={img.height}
+                    loading="lazy"
+                    decoding="async"
+                    className={`project-img project-img--${img.fit ?? "contain"}`}
+                  />
+                </a>
+              ))}
+            </div>
             <p className="reading">{p.description}</p>
             <ul className="dash-list">
               {p.highlights.map((h) => (

@@ -38,41 +38,6 @@ function prefersReducedMotion() {
   return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
-/**
- * Displacement map for a gentle barrel distortion: the picture bows outward towards the
- * edges like the glass of a tube. Red and green carry x and y offsets around 0.5.
- */
-const BARREL_K = 0.022;
-const BARREL_SCALE = 0.05;
-
-function barrelMap(size = 256): string {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
-  const img = ctx.createImageData(size, size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const nx = ((x + 0.5) / size) * 2 - 1;
-      const ny = ((y + 0.5) / size) * 2 - 1;
-      const r2 = nx * nx + ny * ny;
-      const i = (y * size + x) * 4;
-      img.data[i] = Math.round((0.5 + (nx * BARREL_K * r2) / 2 / BARREL_SCALE) * 255);
-      img.data[i + 1] = Math.round((0.5 + (ny * BARREL_K * r2) / 2 / BARREL_SCALE) * 255);
-      img.data[i + 2] = 128;
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  return canvas.toDataURL("image/png");
-}
-
-function supportsCurvature() {
-  const ua = navigator.userAgent;
-  // Safari renders SVG displacement filters on HTML poorly; it keeps the flat glass.
-  return !(/safari/i.test(ua) && !/chrome|chromium|android|crios|fxios/i.test(ua));
-}
-
 function Ps1() {
   return (
     <span className="ps1">
@@ -88,7 +53,6 @@ export function Terminal() {
   const [stage, setStage] = useState<Stage>("off");
   const [clearing, setClearing] = useState(false);
   const [input, setInput] = useState("");
-  const [curveMap, setCurveMap] = useState("");
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -287,12 +251,6 @@ export function Terminal() {
     });
   }, [echoCommand, input, openCv, runResults, schedule]);
 
-  useEffect(() => {
-    if (!supportsCurvature() || prefersReducedMotion()) return;
-    const raf = requestAnimationFrame(() => setCurveMap(barrelMap()));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   /* ---------- boot ---------- */
 
   const booted = useRef(false);
@@ -357,8 +315,8 @@ export function Terminal() {
   }, [busy, input, listHome, skip]);
 
   useEffect(() => {
-    const sc = scrollRef.current;
-    if (!sc) return;
+    // Listen on the whole window: scrolling over the case, header or keys counts too.
+    const sc = window;
     let touchY = 0;
     const onWheel = (event: WheelEvent) => {
       if (event.deltaY < 0) userScrolled.current = true;
@@ -431,23 +389,7 @@ export function Terminal() {
 
   return (
     <TerminalContext.Provider value={controls}>
-      {curveMap && (
-        <svg width="0" height="0" className="sr-only" aria-hidden="true">
-          <filter
-            id="crt-barrel"
-            x="0"
-            y="0"
-            width="1"
-            height="1"
-            primitiveUnits="objectBoundingBox"
-            colorInterpolationFilters="sRGB"
-          >
-            <feImage href={curveMap} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale={BARREL_SCALE} xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
-      )}
-      <div className={`crt${stage !== "off" ? " is-on" : ""}${curveMap ? " is-curved" : ""}`}>
+      <div className={`crt${stage !== "off" ? " is-on" : ""}`}>
         <div className="crt-inner">
           <header className="crt-header" aria-hidden="true">
             <span>RAMJAVI-OS 2.6</span>

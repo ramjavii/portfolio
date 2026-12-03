@@ -18,9 +18,9 @@
   --brass: #a8843f;
   --brass-hi: #e0bd6e;
 
-  --fs: clamp(17px, 1.05rem + 0.35vw, 23px);
+  --fs: clamp(16px, min(1.05rem + 0.35vw, 2.4vh + 5px), 23px);
   /* the name and the ouroboros are both 72 characters wide */
-  --ascii: clamp(7px, min(calc(44cqi / 29), 2.1vh), 17px);
+  --ascii: clamp(7px, min(calc(44cqi / 29), 1.75vh), 16px);
 }
 
 * {
@@ -209,13 +209,7 @@ button {
   /* keep content off the most curved part of the glass */
   padding: clamp(10px, 2.4vmin, 26px) clamp(14px, 3.4vmin, 44px);
   opacity: 0;
-  text-shadow:
-    0 0 1px var(--p),
-    0 0 7px var(--p-glow);
-}
-
-.crt.is-curved .crt-inner {
-  filter: url(#crt-barrel);
+  text-shadow: 0 0 6px var(--p-glow);
 }
 
 .crt.is-on .crt-inner {
@@ -254,26 +248,13 @@ button {
   box-shadow:
     inset 0 0 40px 14px rgba(0, 0, 0, 0.85),
     inset 0 0 120px rgba(0, 254, 0, 0.05);
-  animation: flicker 6s steps(60) infinite;
 }
 
-@keyframes flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  48% {
-    opacity: 0.94;
-  }
-  50% {
-    opacity: 1;
-  }
-  51% {
-    opacity: 0.9;
-  }
-  52% {
-    opacity: 1;
-  }
+.crt-header,
+.keybar {
+  position: relative;
+  z-index: 2;
+  background: var(--glass);
 }
 
 .crt-header {
@@ -483,8 +464,8 @@ a:hover {
 }
 
 /* revealed blocks draw in from the top, a few rows at a time */
-.is-revealed:is(.win, .ouroboros, .phosphor-img, .nf-swatches, li) {
-  animation: draw-in 260ms steps(6) both;
+.is-revealed:is(.win, .ouroboros, .phosphor-img, .project-img, .nf-swatches, li) {
+  animation: draw-in 260ms steps(6) backwards;
 }
 
 @keyframes draw-in {
@@ -501,9 +482,9 @@ a:hover {
 .neofetch {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 1.2em 2.4em;
-  align-items: start;
-  margin-top: 0.5em;
+  gap: 1em 2.4em;
+  align-items: center;
+  margin-top: 0.4em;
 }
 
 .pixname,
@@ -516,7 +497,7 @@ a:hover {
 }
 
 .pixname {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.7rem;
   text-shadow:
     0 0 2px var(--p),
     0 0 12px var(--p-glow);
@@ -531,14 +512,11 @@ a:hover {
   color: var(--p);
 }
 
-.nf-sep {
-  color: var(--p-dim);
-}
-
 .nf-info {
   display: grid;
-  gap: 0.1em;
-  max-width: 46ch;
+  gap: 0;
+  line-height: 1.15;
+  max-width: 60ch;
 }
 
 .nf-row {
@@ -766,20 +744,39 @@ a:hover {
   line-height: 1;
 }
 
+.project-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+  max-width: 1000px;
+}
+
+.project-shot {
+  display: block;
+  border: 2px solid var(--p-dim);
+  background: #0f141b;
+}
+
+.project-shot:hover {
+  border-color: var(--p);
+  background: #0f141b;
+}
+
+/* screenshots keep their real colours */
 .project-img {
-  max-width: min(100%, 640px);
-  max-height: 360px;
-  width: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
 }
 
 .project-img--cover {
-  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: top;
 }
 
 .project-img--contain {
   object-fit: contain;
-  background: #000;
 }
 
 .project-links {
@@ -890,7 +887,6 @@ a:hover {
   }
 
   .nf-userhost,
-  .nf-sep,
   .nf-info {
     order: 2;
   }
@@ -923,6 +919,10 @@ a:hover {
 
   .about {
     flex-direction: column;
+  }
+
+  .project-shots {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ls-grid {
