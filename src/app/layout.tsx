@@ -1,21 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Martian_Mono, Newsreader } from "next/font/google";
+import { VT323 } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/portfolio";
-import { BezelFrame } from "@/components/BezelFrame";
-import { Console } from "@/components/Console";
 
-const martian = Martian_Mono({
-  variable: "--font-martian",
+const vt323 = VT323({
+  variable: "--font-vt",
+  weight: "400",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
 });
 
 const introSeenScript =
@@ -32,24 +23,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a0f08",
+  themeColor: "#1c1a17",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${martian.variable} ${newsreader.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={vt323.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introSeenScript }} />
       </head>
-      <body className="scanlines min-h-full flex flex-col">
-        <BezelFrame />
-        {children}
-        <Console />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

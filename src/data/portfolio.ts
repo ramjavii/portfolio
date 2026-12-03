@@ -12,6 +12,8 @@ export const profile = {
   cvFile: "/FabianRamosCV.pdf",
 };
 
+export type ProjectImage = { src: string; alt: string; width: number; height: number; fit?: "cover" | "contain" };
+
 export type Project = {
   slug: string;
   name: string;
@@ -21,7 +23,7 @@ export type Project = {
   highlights: string[];
   status: "Shipped" | "In progress";
   repos: { label: string; url: string }[];
-  image?: { src: string; alt: string; width: number; height: number; fit?: "cover" | "contain" };
+  images: ProjectImage[];
 };
 
 export const projects: Project[] = [
@@ -40,13 +42,22 @@ export const projects: Project[] = [
     ],
     status: "In progress",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/nestsecure" }],
-    image: {
-      src: "/images/nestsecure-architecture.webp",
-      alt: "NestSecure CVE correlation flowchart from the project docs",
-      width: 1428,
-      height: 1000,
-      fit: "cover",
-    },
+    images: [
+      {
+        src: "/images/nestsecure-pipeline.webp",
+        alt: "NestSecure pipeline: scan engines, Celery workers, CVE correlation and reports",
+        width: 1200,
+        height: 750,
+        fit: "contain",
+      },
+      {
+        src: "/images/nestsecure-architecture.webp",
+        alt: "NestSecure CVE correlation flowchart from the project docs",
+        width: 1428,
+        height: 1000,
+        fit: "cover",
+      },
+    ],
   },
   {
     slug: "pesentinel",
@@ -63,13 +74,22 @@ export const projects: Project[] = [
     ],
     status: "Shipped",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/peSentinel" }],
-    image: {
-      src: "/images/pesentinel-scan.webp",
-      alt: "Terminal output of pesentinel scan in offline mode showing the verdict and signal table",
-      width: 938,
-      height: 400,
-      fit: "contain",
-    },
+    images: [
+      {
+        src: "/images/pesentinel-verdict.webp",
+        alt: "peSentinel flow from PE file through three signals to a verdict",
+        width: 1200,
+        height: 750,
+        fit: "contain",
+      },
+      {
+        src: "/images/pesentinel-scan.webp",
+        alt: "Terminal output of pesentinel scan in offline mode showing the verdict and signal table",
+        width: 938,
+        height: 400,
+        fit: "contain",
+      },
+    ],
   },
   {
     slug: "churn-predictor",
@@ -86,13 +106,22 @@ export const projects: Project[] = [
     ],
     status: "Shipped",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/churn-predictor" }],
-    image: {
-      src: "/images/churn-pca-scatter.webp",
-      alt: "PCA scatter plot of GitHub user profiles from the churn predictor analysis",
-      width: 1200,
-      height: 900,
-      fit: "contain",
-    },
+    images: [
+      {
+        src: "/images/churn-pipeline.webp",
+        alt: "Churn Predictor pipeline from GitHub data to the FastAPI endpoints",
+        width: 1200,
+        height: 750,
+        fit: "contain",
+      },
+      {
+        src: "/images/churn-pca-scatter.webp",
+        alt: "PCA scatter plot of GitHub user profiles from the churn predictor analysis",
+        width: 1200,
+        height: 900,
+        fit: "contain",
+      },
+    ],
   },
   {
     slug: "jompt",
@@ -109,13 +138,22 @@ export const projects: Project[] = [
     ],
     status: "Shipped",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/JOMPT" }],
-    image: {
-      src: "/images/jompt-select.webp",
-      alt: "Terminal output of the JOMPT model selector returning a model id",
-      width: 938,
-      height: 173,
-      fit: "contain",
-    },
+    images: [
+      {
+        src: "/images/jompt-routing.webp",
+        alt: "JOMPT routing flow from prompt to the chosen model",
+        width: 1200,
+        height: 750,
+        fit: "contain",
+      },
+      {
+        src: "/images/jompt-select.webp",
+        alt: "Terminal output of the JOMPT model selector returning a model id",
+        width: 938,
+        height: 173,
+        fit: "contain",
+      },
+    ],
   },
   {
     slug: "delta",
@@ -134,6 +172,22 @@ export const projects: Project[] = [
     repos: [
       { label: "Frontend", url: "https://github.com/ignacioelizeche/Frontend-Delta" },
       { label: "Backend", url: "https://github.com/ignacioelizeche/Backend-Delta" },
+    ],
+    images: [
+      {
+        src: "/images/delta-architecture.webp",
+        alt: "Delta architecture: Next.js frontend, REST and JWT, C++/Qt backend, SQLite",
+        width: 1200,
+        height: 750,
+        fit: "contain",
+      },
+      {
+        src: "/images/delta-modules.webp",
+        alt: "Delta modules: exams, calendar, forum, rankings, dashboards and accounts",
+        width: 1200,
+        height: 750,
+        fit: "contain",
+      },
     ],
   },
 ];
@@ -248,11 +302,4 @@ export const skills: { group: string; items: string[] }[] = [
 export const volunteering = [
   "TECHO volunteer and community administrator, Luque",
   "Volunteer, Banco de Alimentos (2025)",
-];
-
-export const consoleReadouts: { value: string; label: string }[] = [
-  { value: String(projects.length).padStart(2, "0"), label: "projects" },
-  { value: "155", label: "tests" },
-  { value: "10", label: "htb boxes" },
-  { value: "04", label: "cyber 9/12 rank" },
 ];
