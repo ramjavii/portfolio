@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MotionConfig } from "motion/react";
 import { Intro } from "./Intro";
 
 // Default true so components rendered outside the gate (tests, stories) animate normally.
@@ -22,10 +23,12 @@ export function IntroGate({ children }: { children: ReactNode }) {
 
   return (
     <IntroReadyContext.Provider value={ready}>
-      <div className={ready ? "is-ready" : undefined} data-intro-ready={ready}>
-        {children}
-      </div>
-      <Intro onDone={onDone} />
+      <MotionConfig reducedMotion="user">
+        <div className={ready ? "is-ready" : undefined} data-intro-ready={ready}>
+          {children}
+        </div>
+        <Intro onDone={onDone} />
+      </MotionConfig>
     </IntroReadyContext.Provider>
   );
 }

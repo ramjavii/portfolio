@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useScroll, useSpring } from "motion/react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import { profile } from "@/data/portfolio";
 
 const links = [
   { href: "#about", label: "about" },
@@ -15,49 +15,47 @@ const links = [
 export function Nav() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header
-      className={`control-bar fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "is-scrolled" : ""
-      }`}
-    >
-      <motion.div
-        className="control-progress absolute bottom-0 left-0 h-[2px] w-full origin-left"
-        style={{ scaleX: progress }}
-      />
-      <nav
-        aria-label="Primary"
-        className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-4 text-sm"
-      >
-        <Link href="#top" className="control-brand">
+    <header className="control-bar fixed inset-x-0 top-0 z-40">
+      <motion.div className="control-progress" style={{ scaleX: progress }} />
+      <nav aria-label="Primary" className="control-nav">
+        <a href="#top" className="control-brand">
           ~/ramjavii
-        </Link>
-        <ul className="control-links hidden gap-6 md:flex">
+        </a>
+        <button
+          type="button"
+          className="control-menu md:hidden"
+          aria-expanded={open}
+          aria-controls="primary-links"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "close" : "menu"}
+        </button>
+        <ul id="primary-links" className={`control-links${open ? " is-open" : ""}`}>
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href}>
-                <span className="control-slash">./</span>
+              <a href={l.href} onClick={() => setOpen(false)}>
                 {l.label}
               </a>
             </li>
           ))}
+          <li>
+            <a href={profile.cvFile} download className="control-cv">
+              cv.pdf
+            </a>
+          </li>
         </ul>
-        <a
-          href="/FabianRamosCV.pdf"
-          download
-          className="control-cv rounded border px-3 py-1.5 transition"
-        >
-          cv.pdf
-        </a>
       </nav>
     </header>
   );

@@ -16,13 +16,8 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: [
-        "src/lib/boot/**",
         "src/lib/reveal/**",
-        "src/components/BootSequence.tsx",
-        "src/components/BootHandoff.tsx",
-        "src/components/PortfolioGate.tsx",
         "src/components/TypedText.tsx",
-        "src/components/Reveal.tsx",
       ],
       thresholds: {
         lines: 80,
