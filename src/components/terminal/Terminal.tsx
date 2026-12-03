@@ -220,12 +220,14 @@ export function Terminal() {
 
   const goHome = useCallback(() => {
     skip();
-    if (stageRef.current === "home") goStage("listed");
+    goStage("listed");
     schedule(async () => {
       await typeCommand("clear");
       await clearScreen();
-      await typeCommand("ls");
-      await runResults(interpret("ls"));
+      await typeCommand("neofetch");
+      await runResults(interpret("neofetch"));
+      // Back to the landing: scrolling runs ls again.
+      goStage("home");
     });
   }, [clearScreen, goStage, runResults, schedule, skip, typeCommand]);
 
