@@ -5,6 +5,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const FADE_MS = 500;
 const READY_TIMEOUT_MS = 8000;
 const SKIP_KEYS = new Set(["Enter", "Escape"]);
+const SEEN_KEY = "intro-seen";
+
+function introAlreadySeen(): boolean {
+  return document.documentElement.classList.contains(SEEN_KEY);
+}
+
+function rememberIntroSeen() {
+  try {
+    window.sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {}
+}
 
 export type IntroProps = {
   onDone: () => void;
@@ -26,11 +37,23 @@ export function Intro({ onDone }: IntroProps) {
   const finish = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    rememberIntroSeen();
     setFading(true);
     window.setTimeout(() => {
       setGone(true);
       onDoneRef.current();
     }, FADE_MS);
+  }, []);
+
+  useEffect(() => {
+    if (!introAlreadySeen()) return;
+    finishedRef.current = true;
+    ref.current?.pause();
+    const id = window.setTimeout(() => {
+      setGone(true);
+      onDoneRef.current();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -54,7 +77,7 @@ export function Intro({ onDone }: IntroProps) {
     const video = ref.current;
     if (!video) return;
     video.muted = muted;
-    if (gone || finishedRef.current) {
+    if (gone || finishedRef.current || introAlreadySeen()) {
       video.pause();
       return;
     }

@@ -21,7 +21,7 @@ export type Project = {
   highlights: string[];
   status: "Shipped" | "In progress";
   repos: { label: string; url: string }[];
-  image?: { src: string; alt: string; position?: string };
+  image?: { src: string; alt: string; width: number; height: number; fit?: "cover" | "contain" };
 };
 
 export const projects: Project[] = [
@@ -41,9 +41,11 @@ export const projects: Project[] = [
     status: "In progress",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/nestsecure" }],
     image: {
-      src: "/images/nestsecure-architecture.png",
+      src: "/images/nestsecure-architecture.webp",
       alt: "NestSecure CVE correlation flowchart from the project docs",
-      position: "top",
+      width: 1428,
+      height: 1000,
+      fit: "cover",
     },
   },
   {
@@ -62,9 +64,11 @@ export const projects: Project[] = [
     status: "Shipped",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/peSentinel" }],
     image: {
-      src: "/images/pesentinel-scan.png",
+      src: "/images/pesentinel-scan.webp",
       alt: "Terminal output of pesentinel scan in offline mode showing the verdict and signal table",
-      position: "contain",
+      width: 938,
+      height: 400,
+      fit: "contain",
     },
   },
   {
@@ -83,9 +87,11 @@ export const projects: Project[] = [
     status: "Shipped",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/churn-predictor" }],
     image: {
-      src: "/images/churn-pca-scatter.png",
+      src: "/images/churn-pca-scatter.webp",
       alt: "PCA scatter plot of GitHub user profiles from the churn predictor analysis",
-      position: "contain",
+      width: 1200,
+      height: 900,
+      fit: "contain",
     },
   },
   {
@@ -104,9 +110,11 @@ export const projects: Project[] = [
     status: "Shipped",
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/JOMPT" }],
     image: {
-      src: "/images/jompt-select.png",
+      src: "/images/jompt-select.webp",
       alt: "Terminal output of the JOMPT model selector returning a model id",
-      position: "contain",
+      width: 938,
+      height: 173,
+      fit: "contain",
     },
   },
   {
@@ -135,6 +143,7 @@ export type TimelineItem = {
   org: string;
   period: string;
   bullets: string[];
+  draft?: boolean;
 };
 
 export const experience: TimelineItem[] = [
@@ -152,6 +161,7 @@ export const experience: TimelineItem[] = [
     org: "Opentech",
     period: "TBD - 2 months",
     bullets: ["Software development internship at a Paraguayan dev company"],
+    draft: true,
   },
   {
     title: "RFID Collision Algorithm Research",
@@ -189,30 +199,34 @@ export const education: TimelineItem[] = [
   },
 ];
 
-export const achievements: { title: string; detail: string }[] = [
+export const achievements: { figure: string; title: string; detail: string }[] = [
   {
+    figure: "Top 4",
     title: "Top 4",
     detail: "International Cybersecurity Contest (Atlantic Council, Cyber 9/12 Strategy Challenge)",
   },
   {
+    figure: "Gold",
     title: "Gold medals",
     detail: "Multiple gold medals and top departmental performance at OMAPA, the national math olympiad",
   },
   {
+    figure: "#1",
     title: "National Top 1",
     detail: "Ranked National Top 1, Top 3 and Top 4 across editions of the KANGURO mathematics competition",
   },
   {
+    figure: "10+",
     title: "10+ machines",
     detail: "Solved 10+ entry-level machines on Hack The Box and TryHackMe; completed the HTB Academy module",
   },
 ];
 
-export const certifications: { title: string; issuer: string; status: string }[] = [
-  { title: "NVIDIA certification 1", issuer: "NVIDIA", status: "Details to add" },
-  { title: "NVIDIA certification 2", issuer: "NVIDIA", status: "Details to add" },
-  { title: "NVIDIA certification 3", issuer: "NVIDIA", status: "Details to add" },
-  { title: "NVIDIA certification 4", issuer: "NVIDIA", status: "Details to add" },
+export const certifications: { title: string; issuer: string; status: string; draft?: boolean }[] = [
+  { title: "NVIDIA certification 1", issuer: "NVIDIA", status: "Details to add", draft: true },
+  { title: "NVIDIA certification 2", issuer: "NVIDIA", status: "Details to add", draft: true },
+  { title: "NVIDIA certification 3", issuer: "NVIDIA", status: "Details to add", draft: true },
+  { title: "NVIDIA certification 4", issuer: "NVIDIA", status: "Details to add", draft: true },
   { title: "Blue Team course", issuer: "LNXNetwork", status: "Completed" },
 ];
 
@@ -220,6 +234,7 @@ export const capstone = {
   title: "Capstone Project",
   status: "In progress",
   description: "Details to add.",
+  draft: true,
 };
 
 export const skills: { group: string; items: string[] }[] = [
@@ -233,4 +248,11 @@ export const skills: { group: string; items: string[] }[] = [
 export const volunteering = [
   "TECHO volunteer and community administrator, Luque",
   "Volunteer, Banco de Alimentos (2025)",
+];
+
+export const consoleReadouts: { value: string; label: string }[] = [
+  { value: String(projects.length).padStart(2, "0"), label: "projects" },
+  { value: "155", label: "tests" },
+  { value: "10", label: "htb boxes" },
+  { value: "04", label: "cyber 9/12 rank" },
 ];

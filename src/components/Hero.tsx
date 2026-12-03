@@ -2,141 +2,93 @@
 
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/portfolio";
+import { profile, projects } from "@/data/portfolio";
 import { TypedText } from "./TypedText";
+import { useIntroReady } from "./IntroGate";
 
-const script = [
-  "whoami",
-  "cat role.txt",
-  "ls ./projects",
-];
+const command = "ls -l ./projects";
 
-const output: Record<string, string[]> = {
-  whoami: [profile.name, `${profile.headline} · ${profile.location}`],
-  "cat role.txt": [
-    "Information Engineering @ UPTP",
-    "Security tooling · ML · full-stack web",
-  ],
-  "ls ./projects": ["nestsecure/  peSentinel/  churn-predictor/  JOMPT/  delta/"],
-};
-
-function useTypedScript(active: boolean) {
-  const [done, setDone] = useState<number>(0);
-  const [typed, setTyped] = useState("");
+function useTypedCommand(active: boolean) {
+  const [typed, setTyped] = useState(0);
 
   useEffect(() => {
-    if (!active || done >= script.length) return;
-    const cmd = script[done];
-    let i = 0;
-    const interval = setInterval(() => {
-      i += 1;
-      setTyped(cmd.slice(0, i));
-      if (i >= cmd.length) {
-        clearInterval(interval);
-        setTimeout(() => {
-          setDone((d) => d + 1);
-          setTyped("");
-        }, 450);
-      }
-    }, 55);
-    return () => clearInterval(interval);
-  }, [active, done]);
+    if (!active) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let i = reduced ? command.length - 1 : 0;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const start = setTimeout(() => {
+      interval = setInterval(() => {
+        i += 1;
+        setTyped(i);
+        if (i >= command.length && interval) clearInterval(interval);
+      }, 55);
+    }, reduced ? 0 : 1500);
+    return () => {
+      clearTimeout(start);
+      if (interval) clearInterval(interval);
+    };
+  }, [active]);
 
-  return { done, typed };
+  return { shown: command.slice(0, typed), done: typed >= command.length };
 }
 
 export function Hero() {
-  const { done, typed } = useTypedScript(true);
+  const ready = useIntroReady();
+  const { shown, done } = useTypedCommand(ready);
 
   return (
-    <section
-      id="top"
-      className="grid-bg hero-crt relative flex min-h-dvh items-center overflow-hidden px-5 pt-24"
-    >
-      <div className="scan-bar" aria-hidden />
-      <div className="mx-auto w-full max-w-6xl">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="boot-line mb-4 text-sm"
-        >
-          {"> initialising portfolio... [ok]"}
-        </motion.p>
-
-        <h1 className="hero-title flicker glow text-4xl font-bold leading-tight text-accent sm:text-6xl">
-          <TypedText
-            text={profile.name}
-            immediate
-            msPerChar={70}
-          />
+    <section id="top" className="hero-crt relative px-6 pb-16 pt-14 sm:px-12 sm:pt-20">
+      <div className="mx-auto w-full max-w-5xl">
+        <h1 className="hero-title glow">
+          <TypedText text={profile.name} immediate enabled={ready} msPerChar={60} />
         </h1>
 
-        <p className="hero-headline mt-3 text-lg sm:text-xl">
-          <TypedText
-            text={profile.headline}
-            immediate
-            delayMs={900}
-          />
+        <p className="hero-headline mt-5">
+          {profile.headline}, studying Information Engineering in {profile.location}.
         </p>
 
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.8, duration: 0.7 }}
-          className="terminal-window mt-10 max-w-2xl p-5 text-sm leading-7 text-[#c9f7d8]"
-        >
-          {script.slice(0, done).map((cmd) => (
-            <div key={cmd}>
-              <p>
-                <span className="text-accent">visitor@ramjavii</span>
-                <span className="text-muted">:~$ </span>
-                {cmd}
-              </p>
-              {output[cmd].map((line) => (
-                <p key={line} className="text-muted">
-                  {line}
-                </p>
-              ))}
-            </div>
-          ))}
-
-          <p>
-            <span className="text-accent">visitor@ramjavii</span>
-            <span className="text-muted">:~$ </span>
-            {done < script.length ? typed : null}
-            <span className="cursor">&nbsp;</span>
+        <div className="terminal-window mt-10 max-w-3xl">
+          <p className="terminal-line">
+            <span className="prompt">visitor@ramjavii:~$</span> {shown}
+            {!done && <span className="cursor">&nbsp;</span>}
           </p>
-        </motion.div>
+          {done && (
+            <motion.ul
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
+              className="mt-2"
+            >
+              {projects.map((p) => (
+                <li key={p.slug}>
+                  <a href={`#${p.slug}`} className="terminal-entry">
+                    <span className="terminal-status">
+                      {p.status === "Shipped" ? "shipped" : "in progress"}
+                    </span>
+                    <span className="terminal-name">{p.slug}/</span>
+                    <span className="terminal-desc">{p.tagline}</span>
+                  </a>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+          {done && (
+            <p className="terminal-line mt-2">
+              <span className="prompt">visitor@ramjavii:~$</span>{" "}
+              <span className="cursor">&nbsp;</span>
+            </p>
+          )}
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="mt-8 flex flex-wrap gap-3 text-sm"
-        >
-          <a href="#projects" className="brass-button px-5 py-2.5">
-            ./view-projects
+        <div className="mt-10 flex flex-wrap gap-4">
+          <a href="#projects" className="brass-button">
+            View projects
           </a>
-          <a
-            href="/FabianRamosCV.pdf"
-            download
-            className="brass-button brass-button-ghost border px-5 py-2.5"
-          >
-            ./download-cv
+          <a href={profile.cvFile} download className="brass-button brass-button-ghost">
+            Download CV
           </a>
-        </motion.div>
+        </div>
       </div>
-
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-        className="scroll-cue float absolute bottom-8 left-1/2 -translate-x-1/2 text-xs"
-      >
-        scroll ↓
-      </motion.div>
     </section>
   );
 }

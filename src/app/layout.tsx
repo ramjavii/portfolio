@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Martian_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/portfolio";
 import { BezelFrame } from "@/components/BezelFrame";
+import { Console } from "@/components/Console";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const martian = Martian_Mono({
+  variable: "--font-martian",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
+
+const introSeenScript =
+  "try{if(sessionStorage.getItem('intro-seen'))document.documentElement.classList.add('intro-seen')}catch(e){}";
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.headline}`,
@@ -25,18 +32,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05080a",
+  themeColor: "#1a0f08",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${martian.variable} ${newsreader.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="scanlines workstation-room min-h-full flex flex-col">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introSeenScript }} />
+      </head>
+      <body className="scanlines min-h-full flex flex-col">
         <BezelFrame />
         {children}
+        <Console />
       </body>
     </html>
   );
