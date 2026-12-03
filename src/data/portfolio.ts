@@ -249,10 +249,3 @@ export const volunteering = [
   "TECHO volunteer and community administrator, Luque",
   "Volunteer, Banco de Alimentos (2025)",
 ];
-
-export const consoleReadouts: { value: string; label: string }[] = [
-  { value: String(projects.length).padStart(2, "0"), label: "projects" },
-  { value: "155", label: "tests" },
-  { value: "10", label: "htb boxes" },
-  { value: "04", label: "cyber 9/12 rank" },
-];
