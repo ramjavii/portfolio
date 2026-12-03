@@ -26,29 +26,26 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "border-b border-line bg-bg/85 backdrop-blur" : "bg-transparent"
+      className={`control-bar fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        scrolled ? "is-scrolled" : ""
       }`}
     >
       <motion.div
-        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-accent shadow-[0_0_10px_var(--color-accent)]"
+        className="control-progress absolute bottom-0 left-0 h-[2px] w-full origin-left"
         style={{ scaleX: progress }}
       />
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 text-sm"
+        className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-4 text-sm"
       >
-        <Link href="#top" className="text-accent glow">
+        <Link href="#top" className="control-brand">
           ~/ramjavii
         </Link>
-        <ul className="hidden gap-6 text-muted md:flex">
+        <ul className="control-links hidden gap-6 md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="transition-colors hover:text-accent focus-visible:text-accent"
-              >
-                <span className="text-accent-dim">./</span>
+              <a href={l.href}>
+                <span className="control-slash">./</span>
                 {l.label}
               </a>
             </li>
@@ -57,7 +54,7 @@ export function Nav() {
         <a
           href="/FabianRamosCV.pdf"
           download
-          className="rounded border border-accent-dim px-3 py-1.5 text-accent transition hover:bg-accent hover:text-bg focus-visible:bg-accent focus-visible:text-bg"
+          className="control-cv rounded border px-3 py-1.5 transition"
         >
           cv.pdf
         </a>

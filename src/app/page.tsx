@@ -13,7 +13,7 @@ export default function Home() {
         Skip to projects
       </a>
       <Nav />
-      <main className="flex-1">
+      <main className="workstation-screen flex-1">
         <Hero />
         <About />
         <Projects />

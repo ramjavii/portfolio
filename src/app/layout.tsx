@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/portfolio";
+import { BezelFrame } from "@/components/BezelFrame";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="scanlines min-h-full flex flex-col">{children}</body>
+      <body className="scanlines workstation-room min-h-full flex flex-col">
+        <BezelFrame />
+        {children}
+      </body>
     </html>
   );
 }

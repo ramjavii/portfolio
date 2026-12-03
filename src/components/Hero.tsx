@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { TypedText } from "./TypedText";
-import { useIntroReady } from "./IntroGate";
 
 const script = [
   "whoami",
@@ -47,8 +46,7 @@ function useTypedScript(active: boolean) {
 }
 
 export function Hero() {
-  const ready = useIntroReady();
-  const { done, typed } = useTypedScript(ready);
+  const { done, typed } = useTypedScript(true);
 
   return (
     <section
@@ -59,36 +57,34 @@ export function Hero() {
       <div className="mx-auto w-full max-w-6xl">
         <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: ready ? 1 : 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="mb-4 text-sm text-accent-dim"
+          className="boot-line mb-4 text-sm"
         >
           {"> initialising portfolio... [ok]"}
         </motion.p>
 
-        <h1 className="flicker glow text-4xl font-bold leading-tight text-accent sm:text-6xl">
+        <h1 className="hero-title flicker glow text-4xl font-bold leading-tight text-accent sm:text-6xl">
           <TypedText
             text={profile.name}
             immediate
-            enabled={ready}
             msPerChar={70}
           />
         </h1>
 
-        <p className="mt-3 text-lg text-cyan sm:text-xl">
+        <p className="hero-headline mt-3 text-lg sm:text-xl">
           <TypedText
             text={profile.headline}
             immediate
-            enabled={ready}
             delayMs={900}
           />
         </p>
 
         <motion.div
           initial={{ opacity: 0, x: -24 }}
-          animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.8, duration: 0.7 }}
-          className="glow-box mt-10 max-w-2xl rounded-md border border-line bg-panel/80 p-5 text-sm leading-7 text-[#c9f7d8]"
+          className="terminal-window mt-10 max-w-2xl p-5 text-sm leading-7 text-[#c9f7d8]"
         >
           {script.slice(0, done).map((cmd) => (
             <div key={cmd}>
@@ -115,20 +111,17 @@ export function Hero() {
 
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: ready ? 1 : 0 }}
+          animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
           className="mt-8 flex flex-wrap gap-3 text-sm"
         >
-          <a
-            href="#projects"
-            className="rounded bg-accent px-5 py-2.5 font-semibold text-bg transition hover:shadow-[0_0_24px_var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
+          <a href="#projects" className="brass-button px-5 py-2.5">
             ./view-projects
           </a>
           <a
             href="/FabianRamosCV.pdf"
             download
-            className="rounded border border-accent-dim px-5 py-2.5 text-accent transition hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="brass-button brass-button-ghost border px-5 py-2.5"
           >
             ./download-cv
           </a>
@@ -138,9 +131,9 @@ export function Hero() {
       <motion.div
         aria-hidden
         initial={{ opacity: 0 }}
-        animate={{ opacity: ready ? 1 : 0 }}
+        animate={{ opacity: 1 }}
         transition={{ delay: 1.6 }}
-        className="float absolute bottom-8 left-1/2 -translate-x-1/2 text-xs text-muted"
+        className="scroll-cue float absolute bottom-8 left-1/2 -translate-x-1/2 text-xs"
       >
         scroll ↓
       </motion.div>
