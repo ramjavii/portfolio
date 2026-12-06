@@ -44,18 +44,18 @@ export const projects: Project[] = [
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/nestsecure" }],
     images: [
       {
+        src: "/images/nestsecure-vulnerabilities.webp",
+        alt: "NestSecure vulnerabilities view listing findings by severity, CVE and status (sample lab data)",
+        width: 1600,
+        height: 1000,
+        fit: "cover",
+      },
+      {
         src: "/images/nestsecure-pipeline.webp",
         alt: "NestSecure pipeline: scan engines, Celery workers, CVE correlation and reports",
         width: 1200,
         height: 750,
         fit: "contain",
-      },
-      {
-        src: "/images/nestsecure-architecture.webp",
-        alt: "NestSecure CVE correlation flowchart from the project docs",
-        width: 1428,
-        height: 1000,
-        fit: "cover",
       },
     ],
   },
@@ -76,17 +76,17 @@ export const projects: Project[] = [
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/peSentinel" }],
     images: [
       {
+        src: "/images/pesentinel-report.webp",
+        alt: "peSentinel report for a demo sample: 85% threat score, per-signal votes and section entropy",
+        width: 1600,
+        height: 1000,
+        fit: "cover",
+      },
+      {
         src: "/images/pesentinel-verdict.webp",
         alt: "peSentinel flow from PE file through three signals to a verdict",
         width: 1200,
         height: 750,
-        fit: "contain",
-      },
-      {
-        src: "/images/pesentinel-scan.webp",
-        alt: "Terminal output of pesentinel scan in offline mode showing the verdict and signal table",
-        width: 938,
-        height: 400,
         fit: "contain",
       },
     ],
@@ -108,17 +108,17 @@ export const projects: Project[] = [
     repos: [{ label: "GitHub", url: "https://github.com/ramjavii/churn-predictor" }],
     images: [
       {
+        src: "/images/churn-dashboard.webp",
+        alt: "Churn Predictor dashboard with headline metrics, risk distribution and the PCA user map",
+        width: 1600,
+        height: 1000,
+        fit: "cover",
+      },
+      {
         src: "/images/churn-pipeline.webp",
         alt: "Churn Predictor pipeline from GitHub data to the FastAPI endpoints",
         width: 1200,
         height: 750,
-        fit: "contain",
-      },
-      {
-        src: "/images/churn-pca-scatter.webp",
-        alt: "PCA scatter plot of GitHub user profiles from the churn predictor analysis",
-        width: 1200,
-        height: 900,
         fit: "contain",
       },
     ],
@@ -175,15 +175,15 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/images/delta-architecture.webp",
-        alt: "Delta architecture: Next.js frontend, REST and JWT, C++/Qt backend, SQLite",
-        width: 1200,
-        height: 750,
-        fit: "contain",
+        src: "/images/delta-dashboard.webp",
+        alt: "Delta student dashboard with level, streak, upcoming events, achievements and leaderboard (sample data)",
+        width: 1600,
+        height: 1000,
+        fit: "cover",
       },
       {
-        src: "/images/delta-modules.webp",
-        alt: "Delta modules: exams, calendar, forum, rankings, dashboards and accounts",
+        src: "/images/delta-architecture.webp",
+        alt: "Delta architecture: Next.js frontend, REST and JWT, C++/Qt backend, SQLite",
         width: 1200,
         height: 750,
         fit: "contain",
